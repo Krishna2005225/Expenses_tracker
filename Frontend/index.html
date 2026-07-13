@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-wallet"></i>
+            <span>ExpenseTracker</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="categories.html">Categories</a>
+            <a href="budget.html">Budget</a>
+        </div>
+        <div class="nav-actions">
+            <span class="user-greeting" id="userGreeting"></span>
+            <button class="btn btn-outline" id="authBtn" onclick="handleAuth()">Login</button>
+            <button class="hamburger" onclick="toggleNav()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Take Control of Your <span class="gradient-text">Finances</span></h1>
+                    <p>Track income, manage expenses, set budgets, and visualize your financial health with our intuitive expense tracker.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="handleAuth()">
+                            <i class="fas fa-rocket"></i> Get Started Free
+                        </button>
+                        <a href="dashboard.html" class="btn btn-ghost btn-lg">
+                            <i class="fas fa-chart-line"></i> View Dashboard
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">API Endpoints</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Modules</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Free</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dashboard-preview">
+                        <div class="preview-card">
+                            <div class="preview-header">
+                                <div class="preview-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <div class="preview-body">
+                                <div class="preview-row">
+                                    <div class="mini-card green">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <div>
+                                            <small>Income</small>
+                                            <strong>$60,000</strong>
+                                        </div>
+                                    </div>
+                                    <div class="mini-card red">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <div>
+                                            <small>Expenses</small>
+                                            <strong>$23,530</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mini-chart">
+                                    <div class="bar" style="height:40%"></div>
+                                    <div class="bar" style="height:65%"></div>
+                                    <div class="bar" style="height:50%"></div>
+                                    <div class="bar" style="height:80%"></div>
+                                    <div class="bar" style="height:35%"></div>
+                                    <div class="bar" style="height:70%"></div>
+                                    <div class="bar" style="height:55%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Everything You Need</h2>
+            <p class="section-subtitle">Powerful features to manage every aspect of your finances</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>User Management</h3>
+                    <p>Secure registration and profile management with full CRUD operations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <h3>Income Tracking</h3>
+                    <p>Record all income sources with dates and detailed descriptions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#ee0979,#ff6a00)">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3>Expense Management</h3>
+                    <p>Log expenses with categories, payment methods, and smart filters.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Categories</h3>
+                    <p>Custom categories with monthly spending limits and alerts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Budget Planning</h3>
+                    <p>Set monthly budgets, track savings, and stay under budget.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Dashboard Analytics</h3>
+                    <p>Visual insights with charts, category breakdowns, and trends.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Start Tracking Today</h2>
+            <p>Join and take control of your financial future with ExpenseTracker.</p>
+            <button class="btn btn-primary btn-lg" onclick="handleAuth()">
+                <i class="fas fa-arrow-right"></i> Launch App
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ExpenseTracker. Built with Django REST API & MongoDB Atlas.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

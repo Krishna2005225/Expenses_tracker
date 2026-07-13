@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ExpenseTracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-wallet"></i>
+            <span>ExpenseTracker</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="income.html">Income</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="categories.html">Categories</a>
+            <a href="budget.html">Budget</a>
+        </div>
+        <div class="nav-actions">
+            <span class="user-greeting" id="userGreeting"></span>
+            <button class="btn btn-outline btn-sm" id="authBtn" onclick="handleAuth()">Login</button>
+            <button class="hamburger" onclick="toggleNav()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="text-muted">Your financial overview at a glance</p>
+            </div>
+            <button class="btn btn-primary" onclick="loadDashboard()">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card income-card">
+                <div class="summary-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Total Income</span>
+                    <span class="summary-value" id="totalIncome">$0</span>
+                </div>
+            </div>
+            <div class="summary-card expense-card">
+                <div class="summary-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Total Expenses</span>
+                    <span class="summary-value" id="totalExpenses">$0</span>
+                </div>
+            </div>
+            <div class="summary-card savings-card">
+                <div class="summary-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="summary-info">
+                    <span class="summary-label">Total Savings</span>
+                    <span class="summary-value" id="totalSavings">$0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-bar"></i> Expense Categories</h3>
+                </div>
+                <div class="card-body">
+                    <div class="category-chart" id="categoryChart">
+                        <p class="text-muted">Loading chart data...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Recent Transactions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="transactions-list" id="recentTransactions">
+                        <p class="text-muted">Loading transactions...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ExpenseTracker. Built with Django REST API & MongoDB Atlas.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>loadDashboard();</script>
+</body>
+</html>
